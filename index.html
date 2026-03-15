@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatSphere — Real-Time Chat</title>
+    <meta name="description" content="A real-time chat application powered by Socket.io and Node.js" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+    <div id="join-screen" class="join-screen">
+        <div class="join-card">
+
+            <div class="brand">
+                <div class="brand-icon">💬</div>
+                <h1 class="brand-name">ChatSphere</h1>
+                <p class="brand-tagline">Connect. Chat. Instantly.</p>
+            </div>
+
+
+            <div class="join-form">
+                <label for="username-input" class="form-label">Choose your username</label>
+                <input id="username-input" type="text" class="form-input" placeholder="e.g. CoolUser123" maxlength="20"
+                    autocomplete="off" />
+                <button id="join-btn" class="btn btn-primary">
+                    Join Chat &rarr;
+                </button>
+                <p class="form-hint">No account needed. Just pick a name and go!</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="chat-screen" class="chat-screen hidden">
+
+
+        <header class="chat-header">
+            <div class="header-left">
+                <span class="header-logo">💬</span>
+                <div>
+                    <h2 class="header-title">ChatSphere</h2>
+                    <span id="online-count" class="online-badge">
+                        <span class="online-dot"></span>
+                        <span id="user-count-text">1 online</span>
+                    </span>
+                </div>
+            </div>
+            <div class="header-right">
+                <span id="current-user-label" class="current-user"></span>
+                <button id="leave-btn" class="btn btn-ghost">Leave</button>
+            </div>
+        </header>
+
+
+        <main id="messages-area" class="messages-area">
+
+            <div class="welcome-hint">
+                <span>🎉</span> Welcome to ChatSphere! Say hello.
+            </div>
+        </main>
+
+
+        <footer class="chat-footer">
+            <div class="input-bar">
+                <input id="message-input" type="text" class="message-input" placeholder="Type a message..."
+                    maxlength="500" autocomplete="off" />
+                <button id="send-btn" class="btn btn-send" aria-label="Send message">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20"
+                        height="20">
+                        <path
+                            d="M3.478 2.405a.75.75 0 0 0-.926.94l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.405Z" />
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
